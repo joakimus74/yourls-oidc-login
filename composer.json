@@ -1,0 +1,12 @@
+{
+    "name": "yourls/oidc-login",
+    "description": "OpenID Connect and GitHub sign-in for YOURLS.",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "firebase/php-jwt": "7.2.2"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
