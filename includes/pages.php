@@ -167,10 +167,10 @@ function oidc_login_html(): string
         $buttons .= '<li><a class="oidc-btn oidc-btn-' . $h($tone) . ' oidc-btn-' . $h($provider['id']) . '" href="' . $h(oidc_start_url($provider['id'], 'login')) . '">' . $h($label) . '</a></li>';
     }
     if ($buttons === '') {
-        $buttons = '<li>' . $h(oidc_t('none', $lang)) . '</li>';
+        return '';
     }
 
-    return '<div class="oidc-box" lang="' . $h($lang) . '"><h2 id="oidc-login-title">' . $h(oidc_t('heading', $lang)) . '</h2>'
+    return '<div class="oidc-box" lang="' . $h($lang) . '" data-login-slot="external"><h2 id="oidc-login-title">' . $h(oidc_t('heading', $lang)) . '</h2>'
         . '<ul class="oidc-actions" aria-labelledby="oidc-login-title">' . $buttons . '</ul></div>';
 }
 
