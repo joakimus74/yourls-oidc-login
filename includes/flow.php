@@ -220,11 +220,11 @@ function oidc_expected_issuer(string $configured, string $discovered): string
 
 /**
  * @param array<string, mixed> $provider
- * @return array{ok: bool, error: string, subject: string, email: string, verified: bool, name: string}
+ * @return array{ok: bool, error: string, subject: string, email: string, verified: bool, unverified: bool, name: string}
  */
 function oidc_github_identity(array $provider, string $code, string $verifier): array
 {
-    $empty = ['ok' => false, 'error' => 'token', 'subject' => '', 'email' => '', 'verified' => false, 'name' => ''];
+    $empty = ['ok' => false, 'error' => 'token', 'subject' => '', 'email' => '', 'verified' => false, 'unverified' => false, 'name' => ''];
     $body = http_build_query([
         'grant_type' => 'authorization_code',
         'code' => $code,
