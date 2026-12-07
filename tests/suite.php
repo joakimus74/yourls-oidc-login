@@ -1,5 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
+$GLOBALS['yourls_user_passwords'] = ['admin' => 'secret'];
+
 function aic_contrast_ratio(string $foreground, string $background): float
 {
     $l1 = aic_relative_luminance($foreground);
@@ -76,7 +80,6 @@ if (!function_exists('pk_data')) {
     }
 }
 
-declare(strict_types=1);
 
 define('OIDC_TESTING', true);
 if (!defined('YOURLS_SITE')) {
