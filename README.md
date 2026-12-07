@@ -97,7 +97,32 @@ The buttons say “Sign in with Google”, “Sign in with Microsoft”, “Sign
 
 `list_oidc_providers` and `list_oidc_links` are read-only and do not return secrets. `add_oidc_allow` and `set_oidc_provider` change settings and are not destructive. `unlink_oidc_identity` and `remove_oidc_allow` are destructive and are refused when they would lock sign-in. Creating the provider application still happens in the provider’s own console.
 
-Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. See [Upgrade and uninstall](../../README.md#upgrade-and-uninstall).
+Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. 
+
+
+## Upgrade and uninstall
+
+Replace this directory, or pull the latest commit, to upgrade. When this plugin needs a library, `vendor/` is already included. Settings stay in the YOURLS database. Deactivating or deleting the plugin does not delete those settings. If password sign-in was turned off, put `define('YOURLS_PASSKEY_PASSWORD_LOGIN', true);` in `user/config.php` before removing [Passkeys](https://github.com/joakimus74/yourls-passkeys), or deactivate that plugin and the password form returns.
+
+## Security
+
+Secrets stay in `user/config.php` or the environment. They are not written to the database or the admin page. No YOURLS user is created automatically. An identity must be allowlisted or linked by someone who is already signed in. The redirect URI is `YOURLS_SITE/yourls-loader.php?oidc=callback`. After success the browser is sent to `admin/index.php`. Google may publish token and key addresses on `oauth2.googleapis.com`, `www.googleapis.com`, and `openidconnect.googleapis.com` over HTTPS only.
+
+Report a vulnerability privately to the maintainer of the install. Do not open a public issue that includes a working exploit, a live token, or a recovery code. See [SECURITY.md](SECURITY.md).
+
+## Accessibility
+
+Pages this plugin renders aim at WCAG 2.2 AAA for contrast, target size, and keyboard use, and at least AA elsewhere. Text, buttons, and links it colours are at least 7:1. Focus is a 3px outline. Action controls are at least 44px on the short side. Errors are exposed as alerts. This is not a certificate for unmodified YOURLS admin screens.
+
+## Other plugins
+
+- [AI Connector](https://github.com/joakimus74/yourls-ai-connector)
+- [QR Styles](https://github.com/joakimus74/yourls-qr-styles)
+- [Affiliate Switch](https://github.com/joakimus74/yourls-affiliate-switch)
+- [Front Page & Themes](https://github.com/joakimus74/yourls-front-themes)
+- [Passkeys](https://github.com/joakimus74/yourls-passkeys)
+- [Link check](https://github.com/joakimus74/yourls-link-checker)
+- [Hide Version](https://github.com/joakimus74/yourls-hide-version)
 
 ## Svenska
 
