@@ -34,12 +34,17 @@ function oidc_dispatch(): void
         oidc_send_result($result['error']);
     }
     oidc_establish_session($result['user']);
-    $target = function_exists('yourls_admin_url') ? yourls_admin_url('admin/') : '/admin/';
+    $target = oidc_admin_redirect();
     if (!headers_sent()) {
         header('Location: ' . $target, true, 302);
         header('Cache-Control: no-store');
     }
     exit;
+}
+
+function oidc_admin_redirect(): string
+{
+    return function_exists('yourls_admin_url') ? yourls_admin_url('index.php') : '/admin/index.php';
 }
 
 function oidc_login_headers(mixed $context = ''): void

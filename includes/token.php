@@ -295,7 +295,19 @@ function oidc_endpoint_ok(string $url, string $issuer): bool
         return false;
     }
 
-    return $host === strtolower((string) ($base['host'] ?? ''));
+    $issuerHost = strtolower((string) ($base['host'] ?? ''));
+    if ($host === $issuerHost) {
+        return true;
+    }
+    // Some providers publish endpoints on sibling hosts they own. Allow only those known pairs, over https.
+    $known = [
+        'accounts.google.com' => ['oauth2.googleapis.com', 'www.googleapis.com', 'openidconnect.googleapis.com'],
+    ];
+    if (strtolower((string) ($endpoint['scheme'] ?? '')) !== 'https') {
+        return false;
+    }
+
+    return in_array($host, $known[$issuerHost] ?? [], true);
 }
 
 /**

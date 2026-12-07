@@ -67,7 +67,8 @@ function oidc_redirect_uri(): string
 {
     $site = defined('YOURLS_SITE') ? rtrim((string) YOURLS_SITE, '/') : '';
 
-    return ($site === '' ? '' : $site) . '/?oidc=callback';
+    // Point at the loader directly: many hosts have no index file at the YOURLS root.
+    return ($site === '' ? '' : $site) . '/yourls-loader.php?oidc=callback';
 }
 
 function oidc_provider_id(string $id): string

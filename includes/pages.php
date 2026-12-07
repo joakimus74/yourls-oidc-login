@@ -196,7 +196,7 @@ function oidc_start_url(string $id, string $purpose): string
 {
     $site = defined('YOURLS_SITE') ? rtrim((string) YOURLS_SITE, '/') . '/' : '';
 
-    return $site . '?oidc=start&provider=' . rawurlencode($id) . '&purpose=' . rawurlencode($purpose);
+    return ($site === '' ? '/' : $site) . 'yourls-loader.php?oidc=start&provider=' . rawurlencode($id) . '&purpose=' . rawurlencode($purpose);
 }
 
 /**
