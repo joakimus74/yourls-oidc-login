@@ -10,10 +10,10 @@ License: MIT. Token signatures use [firebase/php-jwt](https://github.com/googlea
 
 ## Redirect URI
 
-Register this exact address at every provider. For a site whose `YOURLS_SITE` is `https://uppsall-sjogren.se/s` it is:
+Register this exact address at every provider. For a site whose `YOURLS_SITE` is `https://example.com/s` it is:
 
 ```text
-https://uppsall-sjogren.se/s/yourls-loader.php?oidc=callback
+https://example.com/s/yourls-loader.php?oidc=callback
 ```
 
 The address uses `yourls-loader.php` so a front page in redirect mode does not send the callback somewhere else.
@@ -97,11 +97,13 @@ The buttons say “Sign in with Google”, “Sign in with Microsoft”, “Sign
 
 `list_oidc_providers` and `list_oidc_links` are read-only and do not return secrets. `add_oidc_allow` and `set_oidc_provider` change settings and are not destructive. `unlink_oidc_identity` and `remove_oidc_allow` are destructive and are refused when they would lock sign-in. Creating the provider application still happens in the provider’s own console.
 
+Requires YOURLS 1.10.5 or newer and PHP 8.1 or newer. To upgrade, replace this folder. Settings stay in the database. Deactivating does not delete them. See [Upgrade and uninstall](../../README.md#upgrade-and-uninstall).
+
 ## Svenska
 
 Extern inloggning lägger till Google, Microsoft, Apple, GitHub och andra leverantörer med OpenID Connect. GitHub använder OAuth och bara en verifierad primär e-postadress. Inget YOURLS-konto skapas automatiskt.
 
-Omdirigeringsadressen för `https://uppsall-sjogren.se/s` är `https://uppsall-sjogren.se/s/yourls-loader.php?oidc=callback`. Den går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort återanropet. Hemligheter läggs i `user/config.php`, inte i databasen. Adminsidan visar bara om en leverantör är konfigurerad och vilken adress som ska registreras.
+Omdirigeringsadressen för `https://example.com/s` är `https://example.com/s/yourls-loader.php?oidc=callback`. Den går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort återanropet. Stegen för Google, Microsoft, Apple och GitHub i det engelska avsnittet ovan är desamma. Hemligheter läggs i `user/config.php`, inte i databasen. Adminsidan visar bara om en leverantör är konfigurerad och vilken adress som ska registreras.
 
 Google: skapa en OAuth-klient av typen webbapp i Google Cloud Console. Omfattningar är `openid`, `email` och `profile`. Ingen separat avgift för själva inloggningen.
 
