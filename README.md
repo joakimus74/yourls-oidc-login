@@ -1,5 +1,7 @@
 # External sign-in for YOURLS
 
+🇸🇪 [Svensk version längre ner](#svenska)
+
 Sign in with Google, Microsoft, Apple, GitHub, or any other provider that publishes an OpenID Connect discovery document. GitHub is not OpenID Connect; this plugin uses GitHub's OAuth API and accepts only a verified primary email.
 
 An external identity never creates a YOURLS user. It can sign in only when an admin has allowlisted it, or when a signed-in user has linked it. Unverified email is ignored.
@@ -18,7 +20,7 @@ https://example.com/s/yourls-loader.php?oidc=callback
 
 The address uses `yourls-loader.php` so a front page in redirect mode does not send the callback somewhere else.
 
-The admin page shows the address for the current `YOURLS_SITE`. The plugin does not show client secrets.
+The admin page shows the address for the current `YOURLS_SITE` and whether a provider is configured. The plugin does not show client secrets.
 
 ## Secrets
 
@@ -124,28 +126,141 @@ Pages this plugin renders aim at WCAG 2.2 AAA for contrast, target size, and key
 - [Link check](https://github.com/joakimus74/yourls-link-checker)
 - [Hide Version](https://github.com/joakimus74/yourls-hide-version)
 
-## Svenska
-
-Extern inloggning lägger till Google, Microsoft, Apple, GitHub och andra leverantörer med OpenID Connect. GitHub använder OAuth och bara en verifierad primär e-postadress. Inget YOURLS-konto skapas automatiskt.
-
-Omdirigeringsadressen för `https://example.com/s` är `https://example.com/s/yourls-loader.php?oidc=callback`. Den går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort återanropet. Stegen för Google, Microsoft, Apple och GitHub i det engelska avsnittet ovan är desamma. Hemligheter läggs i `user/config.php`, inte i databasen. Adminsidan visar bara om en leverantör är konfigurerad och vilken adress som ska registreras.
-
-Google: skapa en OAuth-klient av typen webbapp i Google Cloud Console. Omfattningar är `openid`, `email` och `profile`. Ingen separat avgift för själva inloggningen.
-
-Microsoft: registrera en app i Entra och välj både arbets- och skolkonton och personliga konton. Lägg till adressen som webbplattform. Ingen betald Entra-plan krävs för den här inloggningen.
-
-Apple: kräver Apple Developer Program, som är betalt. Avgiften publiceras av Apple och var 99 USD per år 2026. Kontrollera aktuell avgift. Services ID är klient-id. Namnet skickas bara första gången. Svaret är `form_post`.
-
-GitHub: skapa en OAuth-app under utvecklarinställningar. Det är gratis. Omfattningar är `read:user` och `user:email`.
-
-En egen leverantör, till exempel Freja eID om de ger en discovery-adress, läggs till i admin. Hemligheten sätts som `YOURLS_OIDC_SECRET_` plus id.
-
-Lösenordsinloggning kan inte stängas av förrän en lösennyckel eller en kopplad identitet finns. `YOURLS_PASSKEY_PASSWORD_LOGIN` tvingar lösenordet på igen. Sista vägen in kan inte stängas av.
-
-Knapparna följer leverantörernas formulering. Googles vanliga blå och Microsofts grå når inte 7:1, så de används inte som textfärg. Fokus är en 3 pixlar tjock kontur.
-
 ## How AI was used
 
 This plugin was built with heavy AI assistance, using Cursor cloud agents between November and December 2026. The exact model version for each change was not recorded. I (Joakim Uppsäll-Sjögren) decided what it should do, wrote the requirements, including the accessibility goals, and tested it on my own live YOURLS install. Most of the code, tests and documentation were written by the AI agents, which is why the commits are by `Cursor Agent`. Every change was checked against the automated tests before it was published.
 
 If you find a bug or a security issue, please open an issue.
+
+---
+<a id="svenska"></a>
+## Svenska
+
+Extern inloggning lägger till Google, Microsoft, Apple, GitHub och andra leverantörer som publicerar ett OpenID Connect discovery-dokument. GitHub är inte OpenID Connect. Tillägget använder GitHubs OAuth-API och bara en verifierad primär e-postadress.
+
+Inget YOURLS-konto skapas automatiskt. En extern identitet kan bara logga in om en admin har tillåtit den, eller om en inloggad användare har kopplat den. Overifierad e-post ignoreras.
+
+Lösenordsinloggning kan inte stängas av förrän en lösennyckel eller en kopplad identitet finns. `define('YOURLS_PASSKEY_PASSWORD_LOGIN', true);` i `user/config.php` tvingar lösenordet på igen. Det går inte att stänga av leverantörer om det tar bort sista vägen in.
+
+Licens: MIT. Tokensignaturer använder [firebase/php-jwt](https://github.com/googleapis/php-jwt) 7.2.2, BSD-3-Clause, i `vendor/`.
+
+### Omdirigeringsadress
+
+Registrera den här adressen exakt hos varje leverantör. För en webbplats där `YOURLS_SITE` är `https://example.com/s` är adressen:
+
+```text
+https://example.com/s/yourls-loader.php?oidc=callback
+```
+
+Den går via `yourls-loader.php` så att en startsida i omdirigeringsläge inte skickar bort återanropet.
+
+Adminsidan visar bara adressen för aktuell `YOURLS_SITE` och om en leverantör är konfigurerad. Tillägget visar inte klienthemligheter.
+
+### Hemligheter
+
+Lägg hemligheter i `user/config.php` eller i miljön. De sparas inte i databasen.
+
+```php
+define('YOURLS_OIDC_GOOGLE_CLIENT_ID', '');
+define('YOURLS_OIDC_GOOGLE_CLIENT_SECRET', '');
+define('YOURLS_OIDC_MICROSOFT_CLIENT_ID', '');
+define('YOURLS_OIDC_MICROSOFT_CLIENT_SECRET', '');
+define('YOURLS_OIDC_APPLE_CLIENT_ID', '');
+define('YOURLS_OIDC_APPLE_TEAM_ID', '');
+define('YOURLS_OIDC_APPLE_KEY_ID', '');
+define('YOURLS_OIDC_APPLE_PRIVATE_KEY', '');
+define('YOURLS_OIDC_GITHUB_CLIENT_ID', '');
+define('YOURLS_OIDC_GITHUB_CLIENT_SECRET', '');
+```
+
+`YOURLS_OIDC_APPLE_PRIVATE_KEY` är innehållet i `.p8`-filen, eller en sökväg till den filen utanför webbroten. För en egen leverantör med id `freja`, sätt `YOURLS_OIDC_SECRET_FREJA`. Klient-id för en egen leverantör skrivs i adminformuläret. Det är inte en hemlighet. Aktivera leverantören först när hemligheten finns.
+
+### Google
+
+1. Skapa en OAuth-klient av typen webbapp i Google Cloud Console.
+2. Lägg till omdirigeringsadressen ovan under Authorized redirect URIs.
+3. Omfattningar är `openid`, `email` och `profile`.
+4. Kopiera klient-id och klienthemlighet till konstanterna ovan.
+5. Aktivera Google på adminsidan för extern inloggning.
+
+Ingen separat avgift för själva inloggningen. Ett Google Cloud-projekt krävs.
+
+### Microsoft
+
+1. Registrera en app i Microsoft Entra admin center.
+2. Kontotyper som stöds: konton i valfri organisationskatalog och personliga Microsoft-konton. Det är utfärdaren `common`, så både arbets- och skolkonton och personliga konton kan logga in.
+3. Lägg till adressen som webbplattform.
+4. Skapa en klienthemlighet och kopiera applikationens (klientens) id och hemligheten till konstanterna ovan.
+5. Omfattningar är `openid`, `email` och `profile`.
+6. Aktivera Microsoft på adminsidan.
+
+Ingen betald Entra ID-plan krävs för den här inloggningen. Tokenutfärdaren är tenant-id inuti token, inte ordet `common`.
+
+### Apple
+
+1. Gå med i Apple Developer Program. Det är betalt. Avgiften publiceras av Apple på deras utvecklarsajt. År 2026 är den 99 USD per år. Kontrollera aktuell avgift innan du betalar.
+2. Skapa ett Services ID. Det värdet är `YOURLS_OIDC_APPLE_CLIENT_ID`.
+3. Aktivera Sign in with Apple för Services ID och registrera omdirigeringsadressen som returadress.
+4. Skapa en Sign in with Apple-nyckel, ladda ner `.p8`-filen en gång, och notera nyckel-id och team-id.
+5. Omfattningar är `openid`, `email` och `name`. Namnet skickas bara vid första godkännandet. Tillägget sparar det då. Senare inloggningar innehåller inte namnet.
+6. Aktivera Apple på adminsidan.
+
+Apple använder `response_mode=form_post`. Omdirigeringsadressen måste ta emot en POST.
+
+### GitHub
+
+1. Öppna Settings, Developer settings, OAuth Apps i GitHub och skapa en app.
+2. Sätt authorization callback URL till omdirigeringsadressen ovan.
+3. Omfattningar är `read:user` och `user:email`.
+4. Kopiera klient-id och klienthemlighet till konstanterna ovan.
+5. Aktivera GitHub på adminsidan.
+
+Det är gratis att skapa en OAuth-app. Bara en verifierad primär e-postadress kan matcha en e-postadress i tillåtelselistan. GitHubs användar-id kan tillåtas för sig.
+
+### En annan leverantör
+
+Lägg till en leverantör på adminsidan med ett kort id, en etikett och utfärdaradressen från discovery-dokumentet (`https://issuer.example/.well-known/openid-configuration`). En nationell e-legitimation som Freja eID kan läggas till så när leverantören ger dig en OpenID Connect-utfärdare, ett klient-id och en klienthemlighet. Hemligheten sätts som `YOURLS_OIDC_SECRET_` plus id, med bindestreck skrivna som understreck.
+
+### Tillåt och koppla
+
+En post i tillåtelselistan är en leverantör plus ett subject, eller en leverantör plus en e-postadress, och ett befintligt YOURLS-användarnamn. E-post används bara när leverantören säger att den är verifierad. Koppling från adminsidan, när du är inloggad, binder kontot du godkänner i webbläsaren. Användare kan se och koppla loss identiteter. Sista vägen in kan inte tas bort när lösenordsinloggning är av och användaren inte har en lösennyckel.
+
+### Knappar och kontrast
+
+Knapparna säger “Sign in with Google”, “Sign in with Microsoft”, “Sign in with Apple” och “Sign in with GitHub”, och på svenska “Logga in med …”. Knapparna följer leverantörernas formulering. Apples svarta knapp och GitHubs svarta knapp klarar kontrasten 7:1 som de andra tilläggen använder. Googles vanliga blå `#1a73e8` är ungefär 4.5:1 på vitt, och Microsofts grå ordmärke `#5e5e5e` är ungefär 6.5:1, så de färgerna används inte som textfärg. Google använder `#0d47a1` med vit text. Microsoft använder nästan svart text på vitt. De flerfärgade logotyperna är borttagna så att namnet inte beror på en bild med låg kontrast. Fokus är en 3px tjock kontur, vit på de mörka knapparna.
+
+### Med AI Connector
+
+`list_oidc_providers` och `list_oidc_links` är skrivskyddade och lämnar inte ut hemligheter. `add_oidc_allow` och `set_oidc_provider` ändrar inställningar och tar inte bort något. `unlink_oidc_identity` och `remove_oidc_allow` tar bort något och nekas om de skulle låsa inloggningen. Appen hos leverantören skapas fortfarande i leverantörens egen konsol.
+
+Kräver YOURLS 1.10.5 eller nyare och PHP 8.1 eller nyare. För att uppgradera, byt ut den här mappen. Inställningarna ligger kvar i databasen. Inaktivering tar inte bort dem.
+
+### Uppgradering och avinstallation
+
+Byt ut den här mappen, eller hämta senaste commit, för att uppgradera. När tillägget behöver ett bibliotek finns `vendor/` redan med. Inställningarna ligger kvar i YOURLS-databasen. Inaktivering eller borttagning av tillägget tar inte bort de inställningarna. Om lösenordsinloggning har stängts av, lägg `define('YOURLS_PASSKEY_PASSWORD_LOGIN', true);` i `user/config.php` innan du tar bort [Passkeys](https://github.com/joakimus74/yourls-passkeys), eller inaktivera det tillägget så kommer lösenordsformuläret tillbaka.
+
+### Säkerhet
+
+Hemligheter ligger i `user/config.php` eller i miljön. De skrivs inte till databasen eller adminsidan. Inget YOURLS-konto skapas automatiskt. En identitet måste vara tillåten eller kopplad av någon som redan är inloggad. Omdirigeringsadressen är `YOURLS_SITE/yourls-loader.php?oidc=callback`. Efter lyckad inloggning skickas webbläsaren till `admin/index.php`. Google kan publicera adresser för token och nycklar på `oauth2.googleapis.com`, `www.googleapis.com` och `openidconnect.googleapis.com`, bara över HTTPS.
+
+Rapportera en sårbarhet privat till den som sköter installationen. Öppna inte en publik issue som innehåller ett fungerande exploit, en aktiv token eller en återställningskod. Se [SECURITY.md](SECURITY.md).
+
+### Tillgänglighet
+
+Sidor som tillägget visar siktar på WCAG 2.2 AAA för kontrast, målstorlek och tangentbord, och minst AA i övrigt. Text, knappar och länkar som det färgar har minst 7:1. Fokus är en 3px tjock kontur. Kontroller som utför en åtgärd är minst 44px på den korta sidan. Fel visas som alerts. Det här är inte ett certifikat för YOURLS egna adminsidor som inte har ändrats.
+
+### Andra tillägg
+
+- [AI Connector](https://github.com/joakimus74/yourls-ai-connector)
+- [QR Styles](https://github.com/joakimus74/yourls-qr-styles)
+- [Affiliate Switch](https://github.com/joakimus74/yourls-affiliate-switch)
+- [Front Page & Themes](https://github.com/joakimus74/yourls-front-themes)
+- [Passkeys](https://github.com/joakimus74/yourls-passkeys)
+- [Link check](https://github.com/joakimus74/yourls-link-checker)
+- [Hide Version](https://github.com/joakimus74/yourls-hide-version)
+
+### Så användes AI
+
+Det här tillägget byggdes med mycket hjälp av AI, med Cursors molnagenter mellan november och december 2026. Exakt vilken modellversion som användes för varje ändring sparades inte. Jag (Joakim Uppsäll-Sjögren) bestämde vad det skulle göra, skrev kraven, bland annat målen för tillgänglighet, och testade det på min egen YOURLS-installation som är i drift. Det mesta av koden, testerna och dokumentationen skrevs av AI-agenterna. Därför står commitarna på `Cursor Agent`. Varje ändring kontrollerades mot de automatiska testerna innan den publicerades.
+
+Om du hittar ett fel eller ett säkerhetsproblem, öppna gärna en issue.
