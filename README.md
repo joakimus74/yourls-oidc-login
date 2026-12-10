@@ -143,3 +143,9 @@ En egen leverantör, till exempel Freja eID om de ger en discovery-adress, lägg
 Lösenordsinloggning kan inte stängas av förrän en lösennyckel eller en kopplad identitet finns. `YOURLS_PASSKEY_PASSWORD_LOGIN` tvingar lösenordet på igen. Sista vägen in kan inte stängas av.
 
 Knapparna följer leverantörernas formulering. Googles vanliga blå och Microsofts grå når inte 7:1, så de används inte som textfärg. Fokus är en 3 pixlar tjock kontur.
+
+## How AI was used
+
+This plugin was built with heavy AI assistance, using Cursor cloud agents between November and December 2026. The exact model version for each change was not recorded. I (Joakim Uppsäll-Sjögren) decided what it should do, wrote the requirements, including the accessibility goals, and tested it on my own live YOURLS install. Most of the code, tests and documentation were written by the AI agents, which is why the commits are by `Cursor Agent`. Every change was checked against the automated tests before it was published.
+
+If you find a bug or a security issue, please open an issue.
